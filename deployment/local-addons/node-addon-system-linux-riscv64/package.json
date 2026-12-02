@@ -1,0 +1,8 @@
+{
+  "name": "@deepseek-ai/node-addon-system-linux-riscv64",
+  "version": "0.1.2-em20.1",
+  "os": ["linux"],
+  "cpu": ["riscv64"],
+  "license": "BSD-3-Clause",
+  "private": true
+}

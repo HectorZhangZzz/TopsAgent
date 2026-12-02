@@ -1,0 +1,9 @@
+{
+  "name": "node-addon-require-builtin",
+  "version": "0.1.9",
+  "type": "commonjs",
+  "main": "index.cjs",
+  "private": true,
+  "em20CompatibilityRevision": "1",
+  "description": "Local expose-internals shim for EM20 headless only"
+}

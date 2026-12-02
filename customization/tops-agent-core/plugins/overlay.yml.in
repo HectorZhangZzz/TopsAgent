@@ -1,0 +1,31 @@
+- id: tool-plugin-manager
+  disabled: true
+- id: plugin-manager
+  disabled: true
+- id: ui-plugin-manager
+  disabled: true
+- id: plugin-inventory
+  disabled: true
+- id: plugin-package-inventory-deepseek
+  disabled: true
+- id: ui-settings-plugin-inventory
+  disabled: true
+- id: ui-settings-plugins
+  disabled: true
+- id: entry-customization
+  disabled: true
+- id: ui-settings-shell
+  disabled: true
+- id: ui-settings-agent-loop
+  disabled: true
+- id: ui-settings-subagent
+  disabled: true
+- id: ui-settings-web-search
+  disabled: true
+- insert:
+    - id: tops-board-plugins
+      name: RELEASE/plugins/lib/index.js
+    - id: tops-runtime-settings
+      name: RELEASE/plugins/settings/lib/index.js
+    - id: tops-performance
+      name: RELEASE/src/performance/lib/index.js

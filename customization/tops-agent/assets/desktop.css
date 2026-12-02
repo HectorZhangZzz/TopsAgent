@@ -1,0 +1,73 @@
+/* Product skin for the pinned Harness 0.2.2-rc.1 presentation modules. */
+body[data-tops-agent-ui] .tops-agent-mark {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+  background: var(--dsw-alias-state-business-primary);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+body[data-tops-agent-ui] .tops-agent-name {
+  display: block;
+  font-family: 'Tops Manrope', var(--dsh-font-family-text-default);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  color: var(--dsw-alias-label-primary);
+}
+
+/* The upstream 24px slot clips the larger wordmark's descenders at zoom.
+ * Size the containers to their content while preserving horizontal clipping.
+ */
+body[data-tops-agent-ui] .hHd-Xa_brandIdentity,
+body[data-tops-agent-ui] .hHd-Xa_brandName {
+  height: auto;
+  min-height: 32px;
+}
+body[data-tops-agent-ui] .hHd-Xa_brandIdentity { gap: 10px; }
+body[data-tops-agent-ui] .hHd-Xa_root:not(.hHd-Xa_collapsed) .hHd-Xa_newSession {
+  background: var(--dsw-alias-button-primary-fill);
+  color: var(--dsw-alias-label-primary-foreground);
+  border-color: transparent;
+  border-radius: var(--dsw-radius-sm);
+  min-height: 40px;
+}
+body[data-tops-agent-ui] .hHd-Xa_root:not(.hHd-Xa_collapsed) .hHd-Xa_newSession:hover {
+  background: var(--dsw-alias-button-primary-hover);
+}
+
+body[data-tops-agent-ui] .pXSMma_headline {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 18px;
+  font-size: clamp(28px, 2.6vw, 36px);
+  line-height: 1.45;
+  letter-spacing: -0.025em;
+  margin-bottom: 12px;
+}
+body[data-tops-agent-ui] .pXSMma_titleGroup {
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+}
+body[data-tops-agent-ui] .pXSMma_previewBadge {
+  font-size: 10px;
+  line-height: 18px;
+  color: var(--dsw-alias-label-secondary);
+  background: var(--dsw-alias-state-business-tertiary);
+  border-color: var(--dsw-alias-border-l1);
+  border-radius: 5px;
+  align-self: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-tops-agent-ui] { scroll-behavior: auto; }
+}

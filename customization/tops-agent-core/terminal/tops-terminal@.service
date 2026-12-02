@@ -1,0 +1,28 @@
+[Unit]
+Description=Tops Agent customer terminal on %I
+After=network-online.target ssh.socket
+Wants=network-online.target
+
+[Service]
+DynamicUser=yes
+User=tops-terminal
+WorkingDirectory=/
+LoadCredential=terminal.key:/etc/tops-terminal/terminal.key
+Environment=LD_LIBRARY_PATH=/usr/local/lib/tops-terminal/lib
+RuntimeDirectory=tops-term-%i
+RuntimeDirectoryMode=0700
+Environment=PYTHONPATH=/usr/local/lib/tops-terminal/session-v1/python
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 /usr/local/lib/tops-terminal/session-v1/session-gateway.py %I 3443
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+UMask=0077
+Restart=on-failure
+RestartSec=4
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,9 @@
+# The Web client and host share one standard Agent composition.
+- id: ui-agent-preset
+  disabled: true
+- id: preset-ptc
+  disabled: true
+- id: preset-minimal
+  disabled: true
+- id: preset-cordis
+  disabled: true

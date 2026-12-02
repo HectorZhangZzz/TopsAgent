@@ -1,0 +1,8 @@
+{
+  "name": "@tops/agent-test-access",
+  "version": "0.1.1",
+  "type": "module",
+  "main": "lib/index.js",
+  "private": true,
+  "description": "Explicit temporary anonymous Web access for the EM20-DK test listener"
+}

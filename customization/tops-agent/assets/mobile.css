@@ -1,0 +1,133 @@
+/* Tops Agent H5 additions for the pinned Harness 0.2.2-rc.1 client.
+ * Native drawer, right-panel fullscreen, focus and preference logic remain owners.
+ * Named CSS-module selectors below were read from the shipped npm client bundle.
+ */
+@media (max-width: 767px) {
+  html:not([data-platform='darwin']):not([data-windows-titlebar]) #root {
+    min-width: 0;
+  }
+
+  /* The composer remains in the native flex layout and follows the keyboard.
+   * Do not give it position:fixed or a viewport-height calculation.
+   */
+  html:not([data-platform='darwin']):not([data-windows-titlebar]) [data-composer-card] {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  html:not([data-platform='darwin']):not([data-windows-titlebar]) [data-composer-card] [contenteditable='true'] {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  html:not([data-platform='darwin']):not([data-windows-titlebar]) [data-composer-dock] {
+    flex-wrap: wrap;
+    row-gap: 4px;
+    padding-bottom: max(4px, env(safe-area-inset-bottom, 0px));
+  }
+
+  html:not([data-platform='darwin']):not([data-windows-titlebar]) .wSkVaW_header {
+    padding-top: calc(10px + env(safe-area-inset-top, 0px));
+  }
+
+  html:not([data-platform='darwin']):not([data-windows-titlebar]) [data-shell-leading] {
+    top: calc(8px + env(safe-area-inset-top, 0px));
+    left: max(12px, env(safe-area-inset-left, 0px));
+  }
+
+  html:not([data-platform='darwin']):not([data-windows-titlebar]) [data-sidebar-drawer] .hHd-Xa_root {
+    padding-top: calc(6px + env(safe-area-inset-top, 0px));
+    padding-bottom: max(6px, env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Settings already becomes a full-width panel with a scrollable tab strip. */
+  html:not([data-platform='darwin']):not([data-windows-titlebar]) .VOzbGW_panel {
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  html:not([data-platform='darwin']):not([data-windows-titlebar]) .VOzbGW_options {
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-bottom: max(24px, env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Long provider names and controls share space by wrapping, without hiding
+   * actions or ellipsizing the only available copy of a provider name.
+   */
+  .zGbnIq_rowHead,
+  .zGbnIq_rowActions,
+  .zGbnIq_editorActions {
+    flex-wrap: wrap;
+  }
+
+  .zGbnIq_rowIdentity {
+    flex: 1 1 140px;
+    min-width: 0;
+  }
+
+  .zGbnIq_rowName,
+  .zGbnIq_editorRoute {
+    overflow-wrap: anywhere;
+  }
+
+  .zGbnIq_field,
+  .zGbnIq_editor,
+  .zGbnIq_input,
+  [data-global-panel] input,
+  [data-global-panel] textarea,
+  [data-global-panel] select {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* Landscape file/terminal panels keep their native fullscreen ownership. */
+  [data-sidebar-right-panel='fullscreen'] [data-dockkit-host='dock'] {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    box-sizing: border-box;
+  }
+}
+
+@media (max-width: 767px) and (pointer: coarse) {
+  /* iOS Safari zoom prevention is scoped to editable user surfaces. */
+  :is(.VOzbGW_panel, [data-global-panel], [data-composer-card])
+    :is(input:not([type='checkbox']):not([type='radio']), textarea, select, [contenteditable='true']) {
+    font-size: max(16px, 1em);
+  }
+
+  [data-shell-leading] button,
+  [data-sidebar-drawer] .hHd-Xa_iconButton,
+  .VOzbGW_close {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  [data-composer-card] button,
+  .VOzbGW_navCell,
+  .zGbnIq_primaryButton,
+  .zGbnIq_secondaryButton,
+  .zGbnIq_dangerButton,
+  .zGbnIq_addButton,
+  .zGbnIq_addModelButton,
+  [data-sidebar-drawer] .hHd-Xa_newSession,
+  [data-sidebar-drawer] .hHd-Xa_panelRow,
+  [data-sidebar-drawer] .VOzbGW_trigger {
+    min-height: 44px;
+  }
+
+  [data-composer-card] button {
+    min-width: 40px;
+  }
+
+  .zGbnIq_input {
+    min-height: 44px;
+  }
+
+  .zGbnIq_keyInputFilled {
+    padding-right: 48px;
+  }
+
+  .zGbnIq_keyToggle {
+    width: 44px;
+  }
+}

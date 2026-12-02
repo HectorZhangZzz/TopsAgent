@@ -1,0 +1,13 @@
+
+[:python_version < "3.11"]
+
+[speedups]
+
+[speedups:platform_python_implementation != "CPython"]
+brotlicffi
+
+[speedups:platform_python_implementation == "CPython"]
+Brotli
+
+[speedups:sys_platform == "linux" or sys_platform == "darwin"]
+aiodns

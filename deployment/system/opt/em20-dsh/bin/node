@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /opt/em20-dsh/node-v24.21.0-linux-riscv64/bin/node "$@"

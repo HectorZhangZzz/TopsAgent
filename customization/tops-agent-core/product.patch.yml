@@ -1,0 +1,9 @@
+- id: system-prompt
+  config:
+    includeHarnessIdentity: false
+    personaPrefix: >-
+      You are Tops Agent, a coding and task assistant on the EA6530 development board, powered by the {{model}} model.
+
+# The HTTPS customer terminal signs each browser into the board over SSH.
+- id: terminal-controller
+  disabled: true

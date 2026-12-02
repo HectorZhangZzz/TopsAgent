@@ -1,0 +1,18 @@
+[Unit]
+Description=Tops Agent Web on EM20-DK
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/em20-dsh/workspace
+Environment=DSH_HOME=/opt/em20-dsh/home
+Environment=DSH_TELEMETRY_DISABLED=1
+ExecStart=/opt/tops-agent/releases/20261124-core/bin/tops-agent --profile web --patch /opt/tops-agent/releases/20261124-core/tops-test-access.patch.yml --no-open --host 192.168.11.1 --port 3080
+Restart=always
+RestartSec=5
+TimeoutStopSec=30
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

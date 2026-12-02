@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "@deepseek-ai/dsh": "0.2.2-rc.1",
+    "@deepseek-ai/node-addon-system-linux-riscv64": "file:../local/node-addon-system-linux-riscv64",
+    "node-addon-require-builtin": "file:../local/node-addon-require-builtin"
+  }
+}

@@ -1,0 +1,156 @@
+# Tops Agent UI skin over the original Web profile. Reevaluate on upstream updates.
+- id: hmr
+  disabled: true
+- id: ui-brand-official
+  disabled: true
+- insert:
+    - id: tops-agent-ui
+      name: /opt/tops-agent/releases/20261124-core/tops-agent/lib/index.js
+
+# Temporary anonymous access explicitly enabled for this board test listener.
+- insert:
+    - id: tops-agent-test-access
+      disabled: true
+      name: /opt/tops-agent/releases/20261124-core/test-access/lib/index.js
+
+# Keep both board addresses usable through the existing Ethernet DNAT.
+- id: connection
+  config:
+    trustedHosts: !!js "['192.168.111.105:3080', ...ctx.webStartup.trustedHosts]"
+
+# The Web client and host share one standard Agent composition.
+- id: ui-agent-preset
+  disabled: true
+- id: preset-ptc
+  disabled: true
+- id: preset-minimal
+  disabled: true
+- id: preset-cordis
+  disabled: true
+
+# Board runtime overlay for 0.2.2-rc.1. The product UI, official upload and
+# standard preset overlays are maintained alongside this profile.
+
+# Vendor account, sign-in, account-backed inference and feedback survey.
+- id: ui-settings-account
+  disabled: true
+- id: account-controller
+  disabled: true
+- id: llm-deepseek-account
+  disabled: true
+- id: deepseek-account
+  disabled: true
+
+# Feedback action, recorder and remote gateways.
+- id: ui-message-feedback
+  disabled: true
+- id: message-feedback
+  disabled: true
+- id: command-feedback
+  disabled: true
+
+# Automatic session upload and product/session telemetry. The model API key
+# route, local session persistence, and manual session export are independent.
+- id: session-log-deepseek
+  disabled: true
+- id: ui-settings-session-log
+  disabled: true
+- id: session-telemetry-otel
+  disabled: true
+- id: desktop-product-telemetry
+  disabled: true
+- id: product-analytics
+  disabled: true
+- id: otel
+  disabled: true
+
+# Developer/source-checkout prompt and live browser bundle rebuild watcher.
+- id: harness-dev-context
+  disabled: true
+- id: client-hmr
+  disabled: true
+
+# No desktop editor resolved on this board. Preserve general workspace/file UI.
+- id: ui-open-in-app
+  disabled: true
+- id: open-in-app
+  disabled: true
+
+# Dynamic plugin execution/inspection for the removed creation preset.
+- id: ui-cordis
+  disabled: true
+- id: cordis-inspect-providers
+  disabled: true
+- id: cordis-client-runner
+  disabled: true
+- id: cordis-host-runner
+  disabled: true
+
+- id: system-prompt
+  config:
+    includeHarnessIdentity: false
+    personaPrefix: >-
+      You are Tops Agent, a coding and task assistant on the EA6530 development board, powered by the {{model}} model.
+
+- id: tool-plugin-manager
+  disabled: true
+- id: plugin-manager
+  disabled: true
+- id: ui-plugin-manager
+  disabled: true
+- id: plugin-inventory
+  disabled: true
+- id: plugin-package-inventory-deepseek
+  disabled: true
+- id: ui-settings-plugin-inventory
+  disabled: true
+- id: ui-settings-plugins
+  disabled: true
+- id: entry-customization
+  disabled: true
+- id: ui-settings-shell
+  disabled: true
+- id: ui-settings-agent-loop
+  disabled: true
+- id: ui-settings-subagent
+  disabled: true
+- id: ui-settings-web-search
+  disabled: true
+- insert:
+    - id: tops-board-plugins
+      name: /opt/tops-agent/releases/20261124-core/plugins/lib/index.js
+    - id: tops-runtime-settings
+      name: /opt/tops-agent/releases/20261124-core/plugins/settings/lib/index.js
+    - id: tops-performance
+      name: /opt/tops-agent/releases/20261124-core/src/performance/lib/index.js
+
+
+# Standard board sessions have one Agent. Keep the independent local HTTP fetch provider.
+- id: subagent
+  disabled: true
+- id: subagent-spawn-in-process
+  disabled: true
+- id: subagent-fork-in-process
+  disabled: true
+- id: subagent-model-selection-settings
+  disabled: true
+- id: ui-subagent
+  disabled: true
+- id: ptc-runtime
+  disabled: true
+- id: workflow-ptc
+  disabled: true
+- id: tool-workflow
+  disabled: true
+- id: ui-workflow-run
+  disabled: true
+- id: web-search-deepseek
+  disabled: true
+- id: web-deepseek-api
+  disabled: true
+- id: web
+  config:
+    fetchProvider: http
+
+- id: terminal-controller
+  disabled: true
