@@ -1,5 +1,6 @@
 <p align="center"><img src="customization/tops-agent/assets/icon-192.png" width="72" alt="TopsAgent"></p>
 <h1 align="center">TopsAgent</h1>
+<p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
 <p align="center">TopsFuture 为 EA6530 平台维护的基础 Harness，基于 DeepSeek Harness 0.2.2-rc.1。</p>
 <p align="center"><a href="#开始使用">开始使用</a> · <a href="#当前功能">当前功能</a> · <a href="#适用范围">适用范围</a> · <a href="https://docs.topsfuture.com/docs/1.7.0/em20dk_intro">开发板文档</a></p>
 
