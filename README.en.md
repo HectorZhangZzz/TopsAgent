@@ -1,7 +1,7 @@
 <p align="center"><img src="customization/tops-agent/assets/icon-192.png" width="72" alt="TopsAgent"></p>
 <h1 align="center">TopsAgent</h1>
 <p align="center"><a href="README.md">简体中文</a> · <strong>English</strong></p>
-<p align="center">A foundational harness maintained by TopsFuture for the EA6530 platform, based on DeepSeek Harness 0.2.2-rc.1.</p>
+<p align="center">TopsAgent is a foundational harness for the EA6530 platform, based on DeepSeek Harness 0.2.2-rc.1.</p>
 <p align="center"><a href="#getting-started">Getting started</a> · <a href="#current-features">Features</a> · <a href="#intended-use">Intended use</a> · <a href="https://docs.topsfuture.com/docs/1.7.0/em20dk_intro">Board documentation</a></p>
 
 Work with code, files, and tasks in your browser. Use the right sidebar to access a system terminal and hardware metrics, then extend the harness with your own EA6530 applications.
@@ -42,7 +42,7 @@ We recommend giving the following instruction to an agent with terminal and SSH 
 
 ```text
 Deploy TopsAgent to the EA6530 EM20-DK development board I have authorized you to access.
-Repository https://github.com/HectorZhangZzz/TopsAgent
+Repository https://github.com/another-solution-lab/TopsAgent
 First read AGENTS.md and DEPLOY_WITH_AGENT.md, and refer to
 https://docs.topsfuture.com/docs/1.7.0/em20dk_intro.
 Check the board, operating system, network, and any existing installation.

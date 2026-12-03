@@ -1,7 +1,7 @@
 <p align="center"><img src="customization/tops-agent/assets/icon-192.png" width="72" alt="TopsAgent"></p>
 <h1 align="center">TopsAgent</h1>
 <p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
-<p align="center">TopsFuture 为 EA6530 平台维护的基础 Harness，基于 DeepSeek Harness 0.2.2-rc.1。</p>
+<p align="center">TopsAgent 是面向 EA6530 平台的基础 Harness，基于 DeepSeek Harness 0.2.2-rc.1。</p>
 <p align="center"><a href="#开始使用">开始使用</a> · <a href="#当前功能">当前功能</a> · <a href="#适用范围">适用范围</a> · <a href="https://docs.topsfuture.com/docs/1.7.0/em20dk_intro">开发板文档</a></p>
 
 通过浏览器处理代码、文件与任务，在右侧栏查看终端和硬件状态，围绕 EA6530 平台逐步扩展业务能力。
@@ -42,7 +42,7 @@
 
 ```text
 请部署 TopsAgent 到我授权的 EA6530 EM20-DK 开发板。
-项目 https://github.com/HectorZhangZzz/TopsAgent
+项目 https://github.com/another-solution-lab/TopsAgent
 先阅读 AGENTS.md 和 DEPLOY_WITH_AGENT.md，
 参考 https://docs.topsfuture.com/docs/1.7.0/em20dk_intro。
 核对板型、系统、网络与已有安装，准备依赖并部署当前版本，
