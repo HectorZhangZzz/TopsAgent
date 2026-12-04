@@ -1,10 +1,34 @@
-<p align="center"><img src="customization/tops-agent/assets/icon-192.png" width="72" alt="TopsAgent"></p>
-<h1 align="center">TopsAgent</h1>
-<p align="center"><a href="README.md">简体中文</a> · <strong>English</strong></p>
-<p align="center">TopsAgent is a foundational harness for the EA6530 platform, based on DeepSeek Harness 0.2.2-rc.1.</p>
-<p align="center"><a href="#getting-started">Getting started</a> · <a href="#current-features">Features</a> · <a href="#intended-use">Intended use</a> · <a href="https://docs.topsfuture.com/docs/1.7.0/em20dk_intro">Board documentation</a></p>
+<p align="right">
+  <a href="README.md">简体中文</a> · <strong>English</strong>
+</p>
 
-Work with code, files, and tasks in your browser. Use the right sidebar to access a system terminal and hardware metrics, then extend the harness with your own EA6530 applications.
+<p align="center">
+  <img src="docs/images/lab-02-edge-harness.svg" alt="Edge Harness Logo" width="84" height="84" />
+</p>
+
+<p align="center">
+  <code>ANOTHER SOLUTION LAB // LAB-02 · BY HECTOR</code>
+</p>
+
+<h1 align="center">Edge Harness</h1>
+
+<p align="center">
+  <strong>A browser-based Web Agent workbench for edge development boards &amp; single-device Linux, built on DeepSeek Harness 0.2.2-rc.1.</strong><br />
+  <sub>Chat, workspace editor, embedded system terminal, 1-second hardware telemetry &amp; Bubblewrap sandbox in one lightweight bench.</sub>
+</p>
+
+<p align="center">
+  <a href="#current-features">Features</a> ·
+  <a href="#intended-use--verified-baseline">Verified baseline</a> ·
+  <a href="#getting-started">Getting started</a> ·
+  <a href="#development-and-deployment">Directory layout</a>
+</p>
+
+---
+
+> **Ship real closure, not toys · Give focus back to human Spark.**
+>
+> Work with code, files, and shell tasks directly in your browser while monitoring live system terminal and CPU/memory/NPU/media metrics in the right sidebar, backed by Bubblewrap workspace sandboxing.
 
 ![Workspace running on the development board](docs/images/workspace.png)
 
@@ -15,53 +39,70 @@ Work with code, files, and tasks in your browser. Use the right sidebar to acces
 | Conversations and tasks | Standard mode with configurable model services for code, files, and commands |
 | Workspace | Browse and edit files, and run tasks within the session workspace |
 | Scheduling and reminders | Standard mode retains scheduling capabilities |
-| System terminal | Embedded in the right sidebar, with regular system accounts or root authenticated using the account's current password |
-| Performance monitor | Updates CPU, memory, NPU, media, network, and storage metrics every second, with a 60-second history |
-| Themes and mobile | A white theme with blue brand accents and a graphite dark theme, with layouts for narrow mobile screens |
-| Official plugins | Upload .topsagent files and verify them against the device's release catalog; the official catalog is currently empty |
-| Workspace sandbox | Bubblewrap verified on the board; new sessions default to workspace-write, with broader permissions handled through the approval flow |
+| System terminal | Embedded in the right sidebar, with regular system accounts or root authenticated via system passwords |
+| Performance monitor | Updates CPU, memory, NPU, media, network, and storage metrics every second with a 60-second history |
+| Themes and mobile | Crisp light blue and graphite dark themes, responsive on narrow mobile viewports |
+| Extension packages | Upload `.topsagent` packages and verify against the release manifest; default catalog is empty |
+| Workspace sandbox | Bubblewrap verified on hardware; new sessions default to `workspace-write` with approval flow for elevated scope |
 
-<table><tr><td width="65%"><img src="docs/images/performance.png" alt="Performance monitor with one-second updates"></td><td width="35%"><img src="docs/images/mobile.png" alt="Performance monitor on a mobile screen"></td></tr><tr><td>Desktop performance monitor</td><td>Mobile layout</td></tr></table>
+<table>
+  <tr>
+    <td width="65%"><img src="docs/images/performance.png" alt="Performance monitor with one-second updates"></td>
+    <td width="35%"><img src="docs/images/mobile.png" alt="Performance monitor on a mobile screen"></td>
+  </tr>
+  <tr>
+    <td>Desktop performance monitor</td>
+    <td>Mobile layout</td>
+  </tr>
+</table>
 
-These screenshots were captured on the development board using the Chinese UI. Metrics appear as unavailable when an engine is asleep or its driver provides no readings. Media metrics show driver-reported FPS.
+Screenshots were captured on real edge hardware using the Chinese UI. Metrics appear as unavailable when an engine is asleep or its driver reports no readings; media metrics display driver-reported FPS.
 
-## Intended use
+## Intended use & verified baseline
+
+> **Verified Hardware Baseline**: RISC-V Edge NPU board (EA6530 / EM20-DK) running Linux `riscv64`, Node.js `24.21.0`, and CPython `3.12` for bundled terminal extensions.
 
 | Suitable for | Requirements and boundaries |
 | --- | --- |
-| Prototypes, demonstrations, and development on EM20-DK | Verified with Linux riscv64 and Node.js 24.21.0; the bundled terminal extensions target CPython 3.12 |
-| Code, scripts, files, and maintenance tasks on a single device | Model inference is provided by the configured model service |
-| Applications built around board tools | NPU inference and video analysis require integration with models, SDKs, or plugins |
-| Restricting file modifications to a workspace | The current sandbox permits host-file reads and network access; multi-tenancy, confidential-data isolation, and hard resource quotas require further integration |
+| Prototypes, demos, and extension dev on edge boards | Verified on EA6530 / EM20-DK (`linux/riscv64`, Node.js `24.21.0`, CPython `3.12`) |
+| Single-device code, script, file, and ops workflows | Model inference is served by your configured model API endpoint |
+| Extending device workflows around local hardware tools | NPU inference and video analytics connect via external models, SDKs, or plugins |
+| Constraining file edits to a workspace | Current sandbox permits host-file reads and network access; multi-tenancy, secret isolation, and hard resource quotas require further adaptation |
 
-The current development configuration exposes the Web interface without a login for testing on a controlled development network. Configure access controls for the deployment environment when exposing the service to users. The terminal authenticates independently with system accounts.
+The current development configuration exposes the Web interface without login for testing on a controlled LAN. Configure access controls before exposing externally; the terminal authenticates independently with OS accounts.
 
 ## Getting started
 
-We recommend giving the following instruction to an agent with terminal and SSH access, along with the connection details for your development board.
+Hand the following instruction to an agent with terminal and SSH access along with your target board connection details:
 
 ```text
-Deploy TopsAgent to the EA6530 EM20-DK development board I have authorized you to access.
-Repository https://github.com/another-solution-lab/TopsAgent
-First read AGENTS.md and DEPLOY_WITH_AGENT.md, and refer to
-https://docs.topsfuture.com/docs/1.7.0/em20dk_intro.
-Check the board, operating system, network, and any existing installation.
-Prepare the dependencies and deploy the current version.
-Start the service and verify its functionality, then provide the access URL,
-verification results, and rollback location.
+Deploy edge-harness to the edge development board I have authorized you to access
+(verified baseline: EA6530 / EM20-DK).
+Repository: https://github.com/another-solution-lab/edge-harness
+First read AGENTS.md and DEPLOY_WITH_AGENT.md.
+Check the board, OS, network, and any existing installation.
+Prepare dependencies, deploy the current version, start and verify the service,
+then report the access URL, verification output, and rollback location.
 Configure model API credentials locally on the target device.
 ```
 
-Prepare an EM20-DK accessible over SSH and a working model API service. The agent follows the deployment steps for the target environment. A complete first-time deployment on a new board still requires on-device validation. The detailed guides below are currently in Chinese. [Agent deployment guide](DEPLOY_WITH_AGENT.md) · [Official EM20-DK documentation](https://docs.topsfuture.com/docs/1.7.0/em20dk_intro)
+Prepare an SSH-reachable target board and a working model API service. First-time deployment on a new board still requires on-device validation. Detailed guides (currently in Chinese): [Agent deployment guide](DEPLOY_WITH_AGENT.md) · [EM20-DK board reference](https://docs.topsfuture.com/docs/1.7.0/em20dk_intro).
 
 ## Development and deployment
 
 | Directory | Purpose |
 | --- | --- |
-| customization/tops-agent-core | Source for modes, plugins, terminal, performance monitor, and sandbox |
-| customization/tops-agent | Branding, themes, and mobile adaptations |
-| deployment | Pinned dependencies, native adaptations, service templates, and runtime overrides required for the current deployment |
+| `customization/tops-agent-core` | Source for modes, plugins, terminal, performance monitor, and sandbox |
+| `customization/tops-agent` | UI themes and mobile adaptations |
+| `deployment` | Pinned dependencies, native adaptations, service templates, and runtime overrides |
 
-Updated December 2, 2026. Revalidate the deployment when changing upstream or firmware versions. Check file integrity with `sha256sum -c SHA256SUMS`.
+Updated December 4, 2026. Revalidate when changing upstream or firmware versions. Verify file integrity with `sha256sum -c SHA256SUMS`.
 
-Third-party code retains its original licenses. Font, icon, and brand-asset provenance is documented in the [third-party notices](customization/tops-agent/THIRD_PARTY_NOTICES.md).
+Third-party code retains its original licenses; asset provenance is documented in [third-party notices](customization/tops-agent/THIRD_PARTY_NOTICES.md).
+
+---
+
+<p align="center">
+  <sub><strong>世界不只有一种解法 · Beyond Default. Turn Sparks into Runnable Solutions.</strong></sub><br />
+  <sub>An open engineering lab backed by <strong>另一种解 (Another Solution)</strong> · Code IP belongs to respective creators.</sub>
+</p>

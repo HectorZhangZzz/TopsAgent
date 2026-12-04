@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="512" height="512" role="img" aria-label="Another Solution Lab LAB-02 Edge Harness Icon">
+  <rect width="100" height="100" rx="22" fill="#002FA7"/>
+  <!-- Edge board pins -->
+  <path d="M31 76 V84 M55 76 V84" stroke="#67E8F9" stroke-opacity="0.65" stroke-width="6" stroke-linecap="round"/>
+  <!-- Hardware terminal chassis -->
+  <rect x="18" y="33" width="50" height="43" rx="8" fill="none" stroke="#FAFAF8" stroke-width="8"/>
+  <!-- Prompt chevron and cursor -->
+  <path d="M29 48 L38 55 L29 62" fill="none" stroke="#67E8F9" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M44 62 H56" fill="none" stroke="#FAFAF8" stroke-width="6.5" stroke-linecap="round"/>
+  <!-- Fixed Another Solution Lab birthmark star -->
+  <circle cx="77" cy="23" r="6.5" fill="#67E8F9"/>
+</svg>
